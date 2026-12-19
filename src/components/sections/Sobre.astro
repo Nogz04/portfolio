@@ -1,9 +1,8 @@
 ---
 import { EXPERIENCIA } from '@/data/experiencia';
-import { FORMACAO } from '@/data/formacao';
+import { FORMACAO, ACADEMICO } from '@/data/formacao';
 
 const fatos = [
-  { titulo: 'Formação', texto: `${FORMACAO.curso}, ${FORMACAO.instituicao}, ${FORMACAO.periodo}.` },
   { titulo: 'Idiomas', lista: FORMACAO.idiomas },
   { titulo: 'Cursos', lista: FORMACAO.cursos },
   { titulo: 'Também já utilizei', texto: `${FORMACAO.complementar}, mas minha stack principal é backend.` },
@@ -29,6 +28,24 @@ const fatos = [
         </li>
       ))}
     </ol>
+  </div>
+
+  <h3 class="aca-titulo display reveal">Formação acadêmica</h3>
+  <div class="exp aca">
+    <article class="exp-card aca-card reveal">
+      <p class="exp-periodo">{ACADEMICO.periodo}</p>
+      <h3 class="exp-cargo display">{ACADEMICO.curso}</h3>
+      <p class="exp-empresa">{ACADEMICO.instituicao}</p>
+      <p class="exp-desc">{ACADEMICO.destaque}</p>
+    </article>
+    <div class="aca-grupos">
+      {ACADEMICO.grupos.map((g) => (
+        <section class="aca-grupo reveal">
+          <h4>{g.titulo}</h4>
+          <ul>{g.itens.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      ))}
+    </div>
   </div>
 
   <dl class="fatos">
@@ -73,6 +90,17 @@ const fatos = [
   .exp-item.on::before { background: var(--color-hi); border-color: var(--color-ink); transform: scale(1.15); }
   .exp-n { font-family: var(--font-mono); font-size: .78rem; padding-top: .3rem; color: var(--color-accent); flex: none; }
   .exp-item p { font-size: 1.02rem; }
+
+  .aca-titulo { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 5rem; }
+  .aca { margin-top: 2rem; }
+  .aca-card { background: #1d2f8f; }
+  .aca-card::after { content: "UFN"; }
+  .aca-grupos { display: grid; gap: 1.6rem 2rem; }
+  @media (min-width: 640px) { .aca-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .aca-grupo { border-top: 2px solid var(--color-ink); padding-top: .9rem; }
+  .aca-grupo h4 { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--color-accent); }
+  .aca-grupo ul { list-style: none; margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .aca-grupo li { font-size: .88rem; padding: .35rem .75rem; border-radius: 999px; border: 1.5px solid var(--color-line); color: var(--color-ink); }
 
   .fatos { display: grid; gap: 1.8rem 2rem; margin-top: 4.5rem; }
   @media (min-width: 640px) { .fatos { grid-template-columns: repeat(2, 1fr); } }
