@@ -1,0 +1,21 @@
+---
+interface Props { tags: string[]; }
+const { tags } = Astro.props;
+---
+<div class="mt-6 flex flex-wrap gap-2" id="filtros">
+  <button data-tag="" class="chip !border-accent !text-accent">todos</button>
+  {tags.map(t => <button data-tag={t} class="chip hover:!border-blue">#{t}</button>)}
+</div>
+<script>
+  function filtros() {
+    const btns = document.querySelectorAll<HTMLButtonElement>('#filtros button');
+    const cards = document.querySelectorAll<HTMLElement>('#lista [data-tags]');
+    btns.forEach(b => b.addEventListener('click', () => {
+      const tag = b.dataset.tag ?? '';
+      btns.forEach(x => x.classList.toggle('!border-accent', x === b));
+      btns.forEach(x => x.classList.toggle('!text-accent', x === b));
+      cards.forEach(c => { c.style.display = !tag || (c.dataset.tags ?? '').split(',').includes(tag) ? '' : 'none'; });
+    }));
+  }
+  document.addEventListener('astro:page-load', filtros);
+</script>

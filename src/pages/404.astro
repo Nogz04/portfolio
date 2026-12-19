@@ -1,0 +1,11 @@
+---
+import { url } from '@/lib/url';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página não encontrada">
+  <section class="mx-auto max-w-3xl px-5 py-32 text-center">
+    <p class="font-mono text-accent text-6xl font-bold">404</p>
+    <h1 class="mt-4 text-3xl font-extrabold">Essa rota não existe</h1>
+    <a href={url('/')} class="btn btn-primary mt-8">Voltar ao início</a>
+  </section>
+</Base>

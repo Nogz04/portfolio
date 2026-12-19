@@ -1,0 +1,19 @@
+---
+import { url } from '@/lib/url';
+import PostCard from '@/components/blog/PostCard.astro';
+import { getPosts } from '@/lib/posts';
+
+const posts = await getPosts(3);
+---
+<section class="mx-auto max-w-5xl px-5 py-12">
+  <div class="flex items-end justify-between">
+    <div>
+      <p class="eyebrow reveal">Blog</p>
+      <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight">Dicas e conceitos</h2>
+    </div>
+    <a href={url('/blog')} class="text-sm font-bold text-blue hover:text-accent">Ver todos →</a>
+  </div>
+  <div class="mt-8 grid md:grid-cols-2 gap-5">
+    {posts.map(p => <PostCard post={p} compacto />)}
+  </div>
+</section>

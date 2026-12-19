@@ -1,0 +1,23 @@
+---
+import { url } from '@/lib/url';
+import { SITE } from '@/data/site';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#sobre', label: 'Sobre' },
+  { href: '/#projetos', label: 'Projetos' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/#contato', label: 'Contato' },
+];
+---
+<header class="sticky top-0 z-40 backdrop-blur-md bg-[#0a0f1c]/75 border-b border-line">
+  <nav class="mx-auto max-w-5xl px-5 h-16 flex items-center justify-between">
+    <a href={url('/')} class="font-mono font-semibold tracking-tight whitespace-nowrap">
+      <span class="text-accent">&lt;</span><span class="hidden sm:inline">{SITE.nome}</span><span class="sm:hidden">MN</span><span class="text-accent"> /&gt;</span>
+    </a>
+    <ul class="flex items-center gap-3 min-[400px]:gap-5 sm:gap-7 text-[13px] min-[400px]:text-sm font-semibold text-muted">
+      {links.map(l => (
+        <li><a href={url(l.href)} class:list={['hover:text-ink transition-colors', l.href === '/blog' && path.startsWith(url('/blog')) && 'text-ink']}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

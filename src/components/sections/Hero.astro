@@ -1,0 +1,31 @@
+---
+import { url } from '@/lib/url';
+import Typing from '@/components/ui/Typing.tsx';
+import { SITE } from '@/data/site';
+---
+<section class="mx-auto max-w-5xl px-5 pt-20 pb-24 grid md:grid-cols-[1fr_260px] gap-12 items-center">
+  <div class="reveal">
+    <p class="eyebrow mb-5">Backend · Python · Java · SQL</p>
+    <h1 class="text-[2.1rem] min-[400px]:text-5xl sm:text-6xl font-extrabold break-words tracking-tight leading-[1.05]">
+      Oi, eu sou o <span class="text-accent">Matheus</span>.<br />
+      Desenvolvedor backend.
+    </h1>
+    <p class="mt-6 text-lg text-muted h-8"><Typing client:load /></p>
+    <p class="mt-5 max-w-xl text-[#c9d3ea] leading-relaxed">
+      Bacharel em Ciência da Computação, com foco em desenvolvimento backend com Python/Django e
+      Java/Spring Boot.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={url(SITE.curriculo)} download>Baixar currículo</a>
+      <a class="btn btn-ghost" href={url('/blog')}>Ler o blog</a>
+      <a class="btn btn-ghost" href={url('/#contato')}>Contato</a>
+    </div>
+  </div>
+  <div class="reveal justify-self-center">
+    <div class="relative">
+      <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 to-blue/30 blur-2xl"></div>
+      <img src={url('/foto.jpg')} alt="Foto de Matheus Nogueira" width="260" height="260"
+           class="relative size-56 md:size-64 rounded-[1.75rem] object-cover border border-line" />
+    </div>
+  </div>
+</section>
