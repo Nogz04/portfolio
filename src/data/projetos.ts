@@ -1,17 +1,13 @@
-export const PROJETOS: {
-  titulo: string; texto: string; stack: string[]; destaque?: string; nota?: string; links: { label: string; url: string }[];
-}[] = [
+export const PROJETOS = [
   {
     titulo: 'Documentação e apoio à decisão clínica com IA (TCC)',
     texto:
       'Transcrição da consulta em tempo real e estruturação do prontuário no padrão SOAP com a Gemini API, sempre com revisão e confirmação do médico. API REST com JWT, acesso por clínica, auditoria, exportação em PDF; 27 testes e 87% de cobertura.',
     stack: ['Java', 'Spring Boot', 'MySQL', 'JWT'],
     destaque: 'Aprovado com nota máxima',
-    nota: 'Artigo completo no TFG Online da UFN: busque pelo meu nome (Matheus Nogueira Albuquerque) ou pelo orientador (Ricardo Frohlich da Silva) e selecione o curso Ciência da Computação.',
     links: [
       { label: 'Backend', url: 'https://github.com/Nogz04/backend-sistema-clinico-TCC2' },
       { label: 'Frontend', url: 'https://github.com/Nogz04/frontend-sistema-clinico-TCC2' },
-      { label: 'Artigo (TFG Online UFN)', url: 'https://tfgonline.lapinf.ufn.edu.br/' },
     ],
   },
   {
