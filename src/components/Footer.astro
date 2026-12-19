@@ -1,0 +1,13 @@
+---
+import { SITE } from '../config';
+---
+<footer class="border-t border-line mt-24">
+  <div class="mx-auto max-w-5xl px-5 py-8 flex flex-col sm:flex-row gap-3 justify-between text-sm text-muted">
+    <p>© {new Date().getFullYear()} {SITE.nomeCompleto}</p>
+    <p class="font-mono flex gap-4">
+      <a class="hover:text-ink" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="hover:text-ink" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="hover:text-ink" href="/rss.xml">RSS</a>
+    </p>
+  </div>
+</footer>

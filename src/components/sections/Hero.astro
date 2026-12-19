@@ -1,31 +1,44 @@
 ---
 import { url } from '@/lib/url';
 import Typing from '@/components/ui/Typing.tsx';
+import HeroFigura from '@/components/sections/HeroFigura.astro';
 import { SITE } from '@/data/site';
+import { EXPERIENCIA } from '@/data/experiencia';
+import '@/styles/hero.css';
+
 ---
-<section class="mx-auto max-w-5xl px-5 pt-20 pb-24 grid md:grid-cols-[1fr_260px] gap-12 items-center">
-  <div class="reveal">
-    <p class="eyebrow mb-5">Backend · Python · Java · SQL</p>
-    <h1 class="text-[2.1rem] min-[400px]:text-5xl sm:text-6xl font-extrabold break-words tracking-tight leading-[1.05]">
-      Oi, eu sou o <span class="text-accent">Matheus</span>.<br />
-      Desenvolvedor backend.
+<section class="hero" id="topo-hero">
+  <div class="hero-halo" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <h1 class="hero-name display" aria-label="Matheus Nogueira">
+      <span class="hero-linha" aria-hidden="true"><i style="--k:0">M</i><i style="--k:1">A</i><i style="--k:2">T</i><i style="--k:3">H</i><i style="--k:4">E</i><i style="--k:5">U</i><i style="--k:6">S</i></span>
+      <span class="hero-linha" aria-hidden="true"><i style="--k:7">N</i><i style="--k:8">O</i><i style="--k:9">G</i><i style="--k:10">U</i><i style="--k:11">E</i><i style="--k:12">I</i><i style="--k:13">R</i><i style="--k:14">A</i></span>
     </h1>
-    <p class="mt-6 text-lg text-muted h-8"><Typing client:load /></p>
-    <p class="mt-5 max-w-xl text-[#c9d3ea] leading-relaxed">
-      Bacharel em Ciência da Computação, com foco em desenvolvimento backend com Python/Django e
-      Java/Spring Boot.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href={url(SITE.curriculo)} download>Baixar currículo</a>
-      <a class="btn btn-ghost" href={url('/blog')}>Ler o blog</a>
-      <a class="btn btn-ghost" href={url('/#contato')}>Contato</a>
+
+    <div class="hero-fig">
+      <HeroFigura />
+    </div>
+
+    <div class="hero-left">
+      <ul class="hero-info">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>{SITE.cidade}</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>Backend · Python/Django · Java/Spring Boot · SQL</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>{EXPERIENCIA.cargo} · {EXPERIENCIA.empresa}</li>
+      </ul>
+
+      <p class="hero-typing"><Typing client:load /></p>
+      <p class="hero-texto">
+        Bacharel em Ciência da Computação, com foco em desenvolvimento backend com Python/Django e
+        Java/Spring Boot.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" data-magnetic href={url(SITE.curriculo)} download>Baixar currículo <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" data-magnetic href={url('/blog')}>Ler o blog</a>
+        <a class="btn btn-hi" data-magnetic href={url('/#contato')}>Contato <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
-  <div class="reveal justify-self-center">
-    <div class="relative">
-      <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 to-blue/30 blur-2xl"></div>
-      <img src={url('/foto.jpg')} alt="Foto de Matheus Nogueira" width="260" height="260"
-           class="relative size-56 md:size-64 rounded-[1.75rem] object-cover border border-line" />
-    </div>
+  <div class="hero-faixa" aria-hidden="true">
   </div>
 </section>

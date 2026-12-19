@@ -3,17 +3,33 @@ import { url } from '@/lib/url';
 import type { Post } from '@/lib/posts';
 import { formatarData } from '@/lib/datas';
 
-interface Props { post: Post; compacto?: boolean; }
-const { post, compacto = false } = Astro.props;
-const Titulo = compacto ? 'h3' : 'h2';
+interface Props { post: Post; compacto?: boolean; indice?: number; }
+const { post, compacto = false, indice } = Astro.props;
 ---
-<a
-  href={url(`/blog/${post.id}`)}
-  class:list={['card p-6 block', compacto && 'reveal']}
-  data-tags={compacto ? undefined : post.data.tags.join(',')}
->
-  <p class="font-mono text-xs text-muted">{formatarData(post.data.data, compacto ? 'short' : 'long')}</p>
-  <Titulo class:list={['mt-2 font-bold', compacto ? 'text-xl' : 'text-2xl']}>{post.data.titulo}</Titulo>
-  <p class="mt-2 text-muted">{post.data.resumo}</p>
-  <div class="mt-4 flex flex-wrap gap-2">{post.data.tags.map(t => <span class="chip">#{t}</span>)}</div>
-</a>
+<li class="post wipe reveal" data-tags={compacto ? undefined : post.data.tags.join(',')}>
+  <a href={url(`/blog/${post.id}`)} class="post-a">
+    <span class="post-n">{indice ? String(indice).padStart(2, '0') : '→'}</span>
+    <span class="post-main">
+      <span class="post-data">{formatarData(post.data.data, compacto ? 'short' : 'long')}</span>
+      <span class="post-titulo display">{post.data.titulo}</span>
+      <span class="post-resumo">{post.data.resumo}</span>
+      <span class="post-tags">{post.data.tags.map(t => <span class="chip">#{t}</span>)}</span>
+    </span>
+    <span class="post-seta" aria-hidden="true">↗</span>
+  </a>
+</li>
+
+<style is:global>
+  .posts { list-style: none; margin-top: 3rem; border-bottom: 1px solid var(--color-ink); }
+  .post-a { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 1rem; padding: 1.8rem 1rem; align-items: start; }
+  @media (min-width: 768px) { .post-a { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 2rem; padding: 2.1rem 1.6rem; } }
+  .post-n { font-family: var(--font-mono); font-size: .85rem; opacity: .6; padding-top: .4rem; }
+  .post-main { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+  .post-data { font-family: var(--font-mono); font-size: .75rem; opacity: .65; }
+  .post-titulo { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.15; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .post:hover .post-titulo { transform: translateX(.6rem); }
+  .post-resumo { opacity: .8; max-width: 44rem; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .3rem; }
+  .post-seta { font-size: 1.8rem; line-height: 1; transition: transform .4s; }
+  .post:hover .post-seta { transform: translate(4px, -4px) rotate(8deg); color: var(--color-hi); }
+</style>

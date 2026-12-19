@@ -3,21 +3,105 @@ import { url } from '@/lib/url';
 import { SITE } from '@/data/site';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/#sobre', label: 'Sobre' },
-  { href: '/#projetos', label: 'Projetos' },
+  { href: '/#sobre', label: 'Sobre', spy: 'sobre' },
+  { href: '/#skills', label: 'Skills', spy: 'skills' },
+  { href: '/#projetos', label: 'Projetos', spy: 'projetos' },
   { href: '/blog', label: 'Blog' },
-  { href: '/#contato', label: 'Contato' },
 ];
 ---
-<header class="sticky top-0 z-40 backdrop-blur-md bg-[#0a0f1c]/75 border-b border-line">
-  <nav class="mx-auto max-w-5xl px-5 h-16 flex items-center justify-between">
-    <a href={url('/')} class="font-mono font-semibold tracking-tight whitespace-nowrap">
-      <span class="text-accent">&lt;</span><span class="hidden sm:inline">{SITE.nome}</span><span class="sm:hidden">MN</span><span class="text-accent"> /&gt;</span>
+<header class="hd" data-hd>
+  <nav class="hd-pill" aria-label="Principal">
+    <a href={url('/')} class="hd-brand" aria-label={`${SITE.nome}, início`}>
+      <span class="hd-logo">MN</span><span class="hd-nome">{SITE.nome}</span>
     </a>
-    <ul class="flex items-center gap-3 min-[400px]:gap-5 sm:gap-7 text-[13px] min-[400px]:text-sm font-semibold text-muted">
+    <ul class="hd-links">
       {links.map(l => (
-        <li><a href={url(l.href)} class:list={['hover:text-ink transition-colors', l.href === '/blog' && path.startsWith(url('/blog')) && 'text-ink']}>{l.label}</a></li>
+        <li>
+          <a
+            href={url(l.href)}
+            data-spy={l.spy}
+            aria-current={l.href === '/blog' && path.startsWith(url('/blog')) ? 'page' : undefined}
+          >{l.label}</a>
+        </li>
       ))}
     </ul>
+    <div class="hd-actions">
+      <button id="tema-toggle" type="button" class="tema-btn" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"></path>
+        </svg>
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path>
+        </svg>
+      </button>
+      <a class="hd-cta" href={url('/#contato')} data-spy="contato">Contato <span aria-hidden="true">↗</span></a>
+      <button class="hd-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+    </div>
   </nav>
 </header>
+
+<div id="menu" class="menu" aria-hidden="true">
+  <ul>
+    {[...links, { href: '/#contato', label: 'Contato' }].map((l, i) => (
+      <li style={`--i:${i}`}><a href={url(l.href)} tabindex="-1"><small>0{i + 1}</small>{l.label}</a></li>
+    ))}
+  </ul>
+  <p class="menu-rodape"><a href={`mailto:${SITE.email}`} tabindex="-1">{SITE.email}</a><span>{SITE.cidade}</span></p>
+</div>
+
+<style is:global>
+  .hd { position: fixed; top: .9rem; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding-inline: .9rem; pointer-events: none; }
+  .hd-pill {
+    pointer-events: auto; display: flex; align-items: center; gap: 1.4rem; width: min(100%, 52rem);
+    padding: .4rem .4rem .4rem 1.15rem; border-radius: 999px;
+    background: var(--glass); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 14px 34px -22px rgba(var(--ink-rgb), .55);
+    transition: width .5s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+  }
+  .hd.is-scrolled .hd-pill { width: min(100%, 46rem); }
+  .hd-brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .hd-logo { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .02em; background: #0d1a3a; color: #ffffff; border: 1.5px solid #0d1a3a; border-radius: .5rem; padding: .05rem .4rem; line-height: 1.25; }
+  html[data-theme="dark"] .hd-logo { background: #ffffff; color: #0d1a3a; border-color: #d9deea; }
+  .hd-nome { font-size: .95rem; display: none; }
+  .hd-links { display: none; align-items: center; gap: .15rem; margin-inline: auto; list-style: none; }
+  .hd-links a { position: relative; display: block; padding: .45rem .85rem; border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--color-muted); transition: color .25s, background .25s; }
+  .hd-links a:hover { color: var(--color-ink); }
+  .hd-links a[aria-current="true"], .hd-links a[aria-current="page"] { color: var(--color-ink); background: color-mix(in srgb, var(--color-ink) 8%, transparent); }
+  .hd-actions { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
+  .hd-cta { display: none; align-items: center; gap: .35rem; padding: .62rem 1.05rem; border-radius: 999px; background: var(--color-ink); color: var(--color-bg); font-weight: 700; font-size: .88rem; transition: background .25s, color .25s, transform .25s; }
+  .hd-cta:hover { background: var(--color-hi); color: #0d1a3a; transform: translateY(-1px); }
+  @media (min-width: 768px) { .hd-links, .hd-cta { display: flex; } .hd-nome { display: inline; } .hd-menu { display: none !important; } }
+
+  .tema-btn {
+    position: relative; width: 2.4rem; height: 2.4rem; border-radius: 999px; flex: none; display: grid; place-items: center; color: var(--color-ink);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent); transition: transform .3s, background .25s;
+  }
+  .tema-btn:hover { transform: rotate(-14deg) scale(1.07); background: color-mix(in srgb, var(--color-hi) 40%, transparent); }
+  .tema-btn svg { position: absolute; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .55s cubic-bezier(.3, 1.5, .5, 1), opacity .35s ease; }
+  html:not([data-theme="dark"]) .ico-lua { opacity: 0; transform: rotate(90deg) scale(.3); }
+  html[data-theme="dark"] .ico-sol { opacity: 0; transform: rotate(-90deg) scale(.3); }
+
+  .hd-menu { position: relative; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: var(--color-ink); display: grid; place-content: center; gap: 5px; }
+  .hd-menu span { display: block; width: 1.05rem; height: 2px; border-radius: 2px; background: var(--color-bg); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+  .hd-menu[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .hd-menu[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  /* Menu em tela cheia (celular) */
+  .menu { position: fixed; inset: 0; z-index: 55; background: var(--color-bg); padding: 6.5rem 1.5rem 2rem; display: flex; flex-direction: column; justify-content: space-between;
+    clip-path: circle(0% at calc(100% - 2.2rem) 2.1rem); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); visibility: hidden; }
+  html.menu-aberto .menu { clip-path: circle(150% at calc(100% - 2.2rem) 2.1rem); visibility: visible; }
+  html.menu-aberto { overflow: hidden; }
+  .menu ul { list-style: none; display: grid; gap: .2rem; }
+  .menu li a { display: flex; align-items: baseline; gap: .9rem; font-weight: 800; letter-spacing: -.03em; font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.1; opacity: 0; transform: translateY(40px); transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1); transition-delay: 0s; }
+  .menu li a small { font-family: var(--font-mono); font-size: .8rem; color: var(--color-muted); }
+  html.menu-aberto .menu li a { opacity: 1; transform: none; transition-delay: calc(.25s + var(--i) * 70ms); }
+  .menu-rodape { display: flex; flex-direction: column; gap: .3rem; font-family: var(--font-mono); font-size: .85rem; color: var(--color-muted); }
+</style>
+
+<script>
+  import { initTema } from '@/scripts/tema';
+  import { initMenu } from '@/scripts/menu';
+  document.addEventListener('astro:page-load', () => { initTema(); initMenu(); });
+</script>

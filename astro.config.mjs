@@ -15,6 +15,6 @@ export default defineConfig({
   integrations: [react(), mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   markdown: {
-    shikiConfig: { theme: 'github-dark-dimmed', wrap: true },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' }, defaultColor: false, wrap: true },
   },
 });

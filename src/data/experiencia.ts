@@ -3,7 +3,7 @@ export const EXPERIENCIA = {
   cargo: 'Estagiário de Desenvolvimento Backend',
   periodo: 'abr/2026 – dez/2026',
   descricao:
-    'Software médico (SaaS) para gestão de clínicas e consultórios, com prontuário eletrônico, agenda, financeiro e fidelização de pacientes.',
+    'Startup gaúcha de software médico (SaaS) para gestão de clínicas e consultórios, com prontuário eletrônico, agenda, financeiro e fidelização de pacientes, usado por milhares de clínicas no Brasil.',
   itens: [
     'Refatorei código legado com Clean Architecture e SOLID, separando responsabilidades entre apps Django por meio de gateways, sem imports diretos entre apps.',
     'Criei camadas anticorrupção (ACL) para integração com APIs e serviços externos.',

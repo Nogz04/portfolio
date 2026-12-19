@@ -1,36 +1,87 @@
 ---
 import { EXPERIENCIA } from '@/data/experiencia';
-import { SKILLS } from '@/data/habilidades';
 import { FORMACAO } from '@/data/formacao';
+
+const fatos = [
+  { titulo: 'Formação', texto: `${FORMACAO.curso}, ${FORMACAO.instituicao}, ${FORMACAO.periodo}.` },
+  { titulo: 'Idiomas', lista: FORMACAO.idiomas },
+  { titulo: 'Cursos', lista: FORMACAO.cursos },
+  { titulo: 'Também já utilizei', texto: `${FORMACAO.complementar}, mas minha stack principal é backend.` },
+];
 ---
-<section id="sobre" class="mx-auto max-w-5xl px-5 py-12 scroll-mt-20">
-  <p class="eyebrow reveal">Sobre</p>
-  <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight">Experiência</h2>
+<section id="sobre" class="sec">
+  <div class="sec-head reveal"><span class="sec-n">01</span><span class="label">Sobre</span></div>
+  <h2 class="display sec-title" data-split>Experiência</h2>
 
-  <article class="reveal card mt-8 p-6 sm:p-8">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 class="text-xl font-bold">{EXPERIENCIA.cargo} <span class="text-accent">· {EXPERIENCIA.empresa}</span></h3>
-      <span class="font-mono text-sm text-muted">{EXPERIENCIA.periodo}</span>
-    </div>
-    <p class="mt-3 text-muted">{EXPERIENCIA.descricao}</p>
-    <ul class="mt-5 space-y-3 text-[#c9d3ea]">
-      {EXPERIENCIA.itens.map(i => (
-        <li class="flex gap-3"><span class="text-accent mt-1.5 text-xs">■</span><span>{i}</span></li>
+  <div class="exp">
+    <article class="exp-card reveal">
+      <p class="exp-periodo">{EXPERIENCIA.periodo}</p>
+      <h3 class="exp-cargo display">{EXPERIENCIA.cargo}</h3>
+      <p class="exp-empresa">{EXPERIENCIA.empresa}</p>
+      <p class="exp-desc">{EXPERIENCIA.descricao}</p>
+    </article>
+
+    <ol class="exp-lista" data-timeline>
+      {EXPERIENCIA.itens.map((i, n) => (
+        <li class="exp-item">
+          <span class="exp-n">{String(n + 1).padStart(2, '0')}</span>
+          <p>{i}</p>
+        </li>
       ))}
-    </ul>
-  </article>
+    </ol>
+  </div>
 
-  <div class="mt-10 grid md:grid-cols-3 gap-5">
-    {SKILLS.map(g => (
-      <div class="reveal card p-6">
-        <h3 class="font-mono text-sm text-blue mb-4">{g.grupo}</h3>
-        <div class="flex flex-wrap gap-2">{g.itens.map(s => <span class="chip">{s}</span>)}</div>
+  <dl class="fatos">
+    {fatos.map(f => (
+      <div class="reveal">
+        <dt>{f.titulo}</dt>
+        <dd>
+          {'lista' in f ? (
+            <ul class="cursos">
+              {f.lista.map((c) => (
+                <li>
+                  {c.nome}
+                  {'detalhe' in c && <span class="curso-det">{c.detalhe}</span>}
+                </li>
+              ))}
+            </ul>
+          ) : f.texto}
+        </dd>
       </div>
     ))}
-  </div>
-  <p class="reveal mt-6 text-sm text-muted">
-    Formação: {FORMACAO.curso}, {FORMACAO.instituicao}, {FORMACAO.periodo}.
-    Idiomas: {FORMACAO.idiomas}. Cursos: {FORMACAO.cursos}{' '}
-    Também já usei {FORMACAO.complementar}, mas minha stack principal é backend.
-  </p>
+  </dl>
 </section>
+
+<style is:global>
+  .exp { display: grid; gap: 2.5rem; margin-top: 3rem; }
+  @media (min-width: 1024px) { .exp { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 4rem; align-items: start; } }
+  .exp-card { background: #510972; color: #ffffff; border-radius: 1.6rem; padding: 2rem; position: relative; overflow: hidden; }
+  @media (min-width: 1024px) { .exp-card { position: sticky; top: 6rem; } }
+  .exp-card::after { content: "GDS"; position: absolute; right: -.4rem; bottom: -1.8rem; font-weight: 800; font-size: 7rem; line-height: 1; color: rgba(255, 255, 255, .08); pointer-events: none; }
+  .exp-periodo { display: inline-block; font-family: var(--font-mono); font-size: .78rem; padding: .3rem .75rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .85); }
+  .exp-cargo { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 1.1rem; }
+  .exp-empresa { margin-top: .8rem; font-weight: 800; font-size: 1.15rem; }
+  .exp-desc { color: #f5f8fe; margin-top: .8rem; font-size: .98rem; line-height: 1.55; position: relative; z-index: 1; }
+
+  .exp-lista { list-style: none; position: relative; padding-left: 2.6rem; --p: 0; }
+  .exp-lista::before, .exp-lista::after { content: ""; position: absolute; left: .55rem; top: .6rem; bottom: .6rem; width: 2px; border-radius: 2px; }
+  .exp-lista::before { background: var(--color-line); }
+  .exp-lista::after { background: linear-gradient(var(--color-hi), var(--color-accent)); transform-origin: top; transform: scaleY(var(--p)); }
+  .exp-item { position: relative; display: flex; gap: 1.1rem; padding-block: 1.05rem; border-bottom: 1px solid var(--color-line); color: var(--color-muted); transition: color .5s; }
+  .exp-item::before { content: ""; position: absolute; left: -2.6rem; top: 1.5rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-line); transition: background .4s, border-color .4s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .exp-item.on { color: var(--color-ink); }
+  .exp-item.on::before { background: var(--color-hi); border-color: var(--color-ink); transform: scale(1.15); }
+  .exp-n { font-family: var(--font-mono); font-size: .78rem; padding-top: .3rem; color: var(--color-accent); flex: none; }
+  .exp-item p { font-size: 1.02rem; }
+
+  .fatos { display: grid; gap: 1.8rem 2rem; margin-top: 4.5rem; }
+  @media (min-width: 640px) { .fatos { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .fatos { grid-template-columns: repeat(4, 1fr); } }
+  .fatos > div { border-top: 2px solid var(--color-ink); padding-top: 1rem; }
+  .cursos { list-style: none; display: grid; gap: .6rem; }
+  .cursos li { position: relative; padding-left: 1rem; }
+  .cursos li::before { content: ""; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: var(--color-hi); }
+  .curso-det { display: block; margin-top: .3rem; }
+  .fatos dt { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); }
+  .fatos dd { margin-top: .6rem; font-size: .95rem; color: var(--color-soft); }
+</style>

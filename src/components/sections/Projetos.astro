@@ -2,26 +2,64 @@
 import { PROJETOS } from '@/data/projetos';
 import { SITE } from '@/data/site';
 ---
-<section id="projetos" class="mx-auto max-w-5xl px-5 py-12 scroll-mt-20">
-  <p class="eyebrow reveal">Projetos</p>
-  <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight">Alguns trabalhos</h2>
-  <div class="mt-8 grid md:grid-cols-2 gap-5">
+<section id="projetos" class="sec">
+  <div class="sec-head reveal"><span class="sec-n">03</span><span class="label">Projetos</span></div>
+  <h2 class="display sec-title" data-split>Alguns trabalhos</h2>
+
+  <ul class="projs">
     {PROJETOS.map((p, i) => (
-      <article class:list={['reveal card p-6 flex flex-col', i === 0 && 'md:col-span-2']}>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 class="text-xl font-bold">{p.titulo}</h3>
-          {p.destaque && <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full border border-accent text-accent">{p.destaque}</span>}
+      <li class="proj wipe reveal">
+        <span class="proj-n">{String(i + 1).padStart(2, '0')}</span>
+        <div class="proj-main">
+          <div class="proj-topo">
+            <h3 class="proj-titulo display">{p.titulo}</h3>
+            {p.destaque && <span class="proj-destaque">{p.destaque}</span>}
+          </div>
+          <p class="proj-texto">{p.texto}</p>
+          {'leitura' in p && p.leitura && (
+            <div class="proj-leitura">
+              <p>{p.leitura.texto}</p>
+              <ul>{p.leitura.passos.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          )}
+          <div class="proj-stack">{p.stack.map(s => <span class="chip">{s}</span>)}</div>
         </div>
-        <p class="mt-3 text-[#c9d3ea] leading-relaxed">{p.texto}</p>
-        <div class="mt-4 flex flex-wrap gap-2">{p.stack.map(s => <span class="chip">{s}</span>)}</div>
-        <div class="mt-5 flex gap-4 text-sm font-bold">
-          {p.links.map(l => <a class="text-blue hover:text-accent transition-colors" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+        <div class="proj-links">
+          {p.links.map(l => <a class="proj-link" href={l.url} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
         </div>
-      </article>
+      </li>
     ))}
-  </div>
-  <p class="reveal mt-6 text-sm text-muted">
-    Para mais projetos, visite meu <a class="text-blue hover:text-accent font-bold" href={SITE.github} target="_blank" rel="noopener">GitHub ↗</a>.
+  </ul>
+
+  <p class="reveal mt-8 text-muted">
+    Para mais projetos, visite meu <a class="font-bold text-accent underline underline-offset-4" href={SITE.github} target="_blank" rel="noopener">GitHub ↗</a>.
     Há também projetos acadêmicos.
   </p>
 </section>
+
+<style is:global>
+  /* Linha que se preenche de baixo para cima ao passar o mouse (usada em projetos e posts) */
+  .wipe { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--color-ink); transition: color .45s; }
+  .wipe::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-ink); transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+  .wipe:hover::before, .wipe:focus-within::before { transform: scaleY(1); }
+  .wipe:hover, .wipe:focus-within { color: var(--color-bg); }
+
+  .projs { list-style: none; margin-top: 3rem; border-bottom: 1px solid var(--color-ink); }
+  .proj { display: grid; gap: 1.2rem; padding: 2rem 1rem; }
+  @media (min-width: 900px) { .proj { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 2rem; padding: 2.4rem 1.6rem; align-items: start; } }
+  .proj-n { font-family: var(--font-mono); font-size: .85rem; opacity: .6; padding-top: .6rem; }
+  .proj-topo { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+  .proj-titulo { font-size: clamp(1.4rem, 2.6vw, 2rem); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .proj:hover .proj-titulo { transform: translateX(.8rem); }
+  .proj-destaque { font-family: var(--font-mono); font-size: .72rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; background: var(--color-hi); color: #0d1a3a; }
+  .proj-texto { margin-top: .9rem; max-width: 46rem; opacity: .82; }
+  .proj-leitura { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 1.5px dashed color-mix(in srgb, var(--color-ink) 28%, transparent); max-width: 46rem; font-size: .92rem; }
+  .proj-leitura ul { list-style: none; display: grid; gap: .3rem; margin-top: .5rem; font-family: var(--font-mono); font-size: .82rem; }
+  .proj-leitura li { position: relative; padding-left: 1rem; }
+  .proj-leitura li::before { content: ""; position: absolute; left: 0; top: .55em; width: .35rem; height: .35rem; border-radius: 50%; background: var(--color-hi); }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+  .proj-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  @media (min-width: 900px) { .proj-links { flex-direction: column; align-items: stretch; } }
+  .proj-link { display: inline-flex; justify-content: space-between; gap: 1.5rem; padding: .65rem 1.1rem; border: 1.5px solid currentColor; border-radius: 999px; font-weight: 700; font-size: .9rem; transition: background .25s, color .25s, border-color .25s; }
+  .proj-link:hover { background: var(--color-hi); border-color: var(--color-hi); color: #0d1a3a; }
+</style>

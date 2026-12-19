@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const FRASES = ['System design', 'Arquitetura bem estruturada', 'Código limpo', 'Clean Architecture', 'Testes automatizados', 'APIs REST', 'Mensageria e Pub/Sub', 'Python e Java'];
+const FRASES = ['System design', 'Arquitetura bem estruturada', 'Código limpo', 'Clean Architecture', 'Testes automatizados', 'APIs REST', 'Mensageria e Pub/Sub', 'Python, Java e SQL'];
 
 export default function Typing() {
   const [i, setI] = useState(0);
@@ -20,7 +20,7 @@ export default function Typing() {
   }, [n, apagando, i]);
 
   return (
-    <span className="font-mono text-[#f59e42]" aria-label={FRASES[0]}>
+    <span className="font-mono text-accent" aria-label={FRASES[0]}>
       {FRASES[i].slice(0, n)}<span className="animate-pulse">▍</span>
     </span>
   );

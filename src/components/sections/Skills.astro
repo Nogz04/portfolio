@@ -1,0 +1,39 @@
+---
+import { SKILLS_TECLAS } from '@/data/habilidades';
+import { ICONES } from '@/data/icones';
+import '@/styles/teclado.css';
+---
+<section id="skills" class="sec">
+  <div class="sec-head reveal"><span class="sec-n">02</span><span class="label">Skills</span></div>
+  <h2 class="display sec-title" data-split>Minhas ferramentas</h2>
+  <p class="reveal mt-4 text-soft">Aperte uma tecla do seu teclado ou passe o mouse sobre as teclas.</p>
+
+  <div class="kb reveal" data-kb>
+    <div class="kb-stage">
+      <div class="kb-shadow" aria-hidden="true"></div>
+      <div class="kb-board">
+        <div class="kb-plate" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8].map(n => <i class="kb-case-l" style={`--n:${n}`}></i>)}</div>
+        {SKILLS_TECLAS.map((s, i) => (
+          <button type="button" class="kb-key" data-i={i} style={`--c:${s.cor}`} aria-label={`${s.nome}. ${s.frase}`}>
+            <span class="kf kf-top" aria-hidden="true"><small>{s.tecla.toUpperCase()}</small>{ICONES[s.rotulo] && <svg class:list={['kf-ico', ICONES[s.rotulo].t === 'b' ? 'ico-b' : 'ico-l']} viewBox="0 0 24 24" set:html={ICONES[s.rotulo].t === 'b' ? `<path d="${ICONES[s.rotulo].d}"/>` : ICONES[s.rotulo].d} />}<b>{s.rotulo}</b></span>
+            {[1, 2, 3, 4, 5, 6].map(n => <span class="kf-l" style={`--n:${n}`} aria-hidden="true"></span>)}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="kb-info">
+      <p class="kb-info-cat" data-cat>Principal</p>
+      <h3 class="kb-info-nome display" data-nome aria-live="polite">Python</h3>
+      <div class="kb-term" role="status" aria-live="polite">
+        <div class="kb-term-bar"><i></i><i></i><i></i><span>skills.sh</span><em class="kb-key-hint" data-tecla>tecla Q</em></div>
+        <p class="kb-quote" data-frase>Carregando teclas…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTeclado } from '@/scripts/teclado';
+  document.addEventListener('astro:page-load', initTeclado);
+</script>

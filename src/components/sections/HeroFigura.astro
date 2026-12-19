@@ -1,0 +1,20 @@
+---
+import { url } from '@/lib/url';
+---
+<div class="fig" data-fig>
+  <div class="fig-body" data-cursor="Trocar" role="button" tabindex="0" aria-label="Clique para trocar de foto" aria-pressed="false">
+    <div class="fig-img fig-a">
+      <img class="t-claro" src={url('/img/fig-claro-1.png')} alt="Foto de Matheus Nogueira" width="753" height="1024" fetchpriority="high" draggable="false" />
+      <img class="t-escuro" src={url('/img/fig-escuro-1.png')} alt="" width="753" height="1024" draggable="false" />
+    </div>
+    <div class="fig-img fig-b">
+      <img class="t-claro" src={url('/img/fig-claro-2.png')} alt="" width="753" height="1024" draggable="false" />
+      <img class="t-escuro" src={url('/img/fig-escuro-2.png')} alt="" width="753" height="1024" draggable="false" />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initHeroFigura } from '@/scripts/hero-figura';
+  document.addEventListener('astro:page-load', initHeroFigura);
+</script>

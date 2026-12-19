@@ -2,9 +2,9 @@
 interface Props { tags: string[]; }
 const { tags } = Astro.props;
 ---
-<div class="mt-6 flex flex-wrap gap-2" id="filtros">
-  <button data-tag="" class="chip !border-accent !text-accent">todos</button>
-  {tags.map(t => <button data-tag={t} class="chip hover:!border-blue">#{t}</button>)}
+<div class="mt-8 flex flex-wrap gap-2" id="filtros">
+  <button data-tag="" class="chip !border-accent !text-accent !opacity-100">todos</button>
+  {tags.map(t => <button data-tag={t} class="chip hover:!border-accent">#{t}</button>)}
 </div>
 <script>
   function filtros() {

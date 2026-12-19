@@ -2,12 +2,17 @@ export const PROJETOS = [
   {
     titulo: 'Documentação e apoio à decisão clínica com IA (TCC)',
     texto:
-      'Transcrição da consulta em tempo real e estruturação do prontuário no padrão SOAP com a Gemini API, sempre com revisão e confirmação do médico. API REST com JWT, acesso por clínica, auditoria, exportação em PDF; 27 testes e 87% de cobertura.',
+      'Transcrição da consulta em tempo real e estruturação do prontuário no padrão SOAP com a Gemini API, sempre com revisão e confirmação do médico. API REST com JWT, acesso restrito por clínica, auditoria, exportação em PDF e retentativas com modelo reserva; 27 testes e 87% de cobertura.',
     stack: ['Java', 'Spring Boot', 'MySQL', 'JWT'],
     destaque: 'Aprovado com nota máxima',
+    leitura: {
+      texto: 'Para ler o texto do TCC, acesse o TFG Online da UFN e pesquise por:',
+      passos: ['Nome: Matheus Nogueira Albuquerque', 'Curso: Ciência da Computação'],
+    },
     links: [
-      { label: 'Backend', url: 'https://github.com/Nogz04/backend-sistema-clinico-TCC2' },
-      { label: 'Frontend', url: 'https://github.com/Nogz04/frontend-sistema-clinico-TCC2' },
+      { label: 'Ler o TCC (TFG Online)', url: 'https://tfgonline.lapinf.ufn.edu.br/' },
+      { label: 'Código do Backend', url: 'https://github.com/Nogz04/backend-sistema-clinico-TCC2' },
+      { label: 'Código do Frontend', url: 'https://github.com/Nogz04/frontend-sistema-clinico-TCC2' },
     ],
   },
   {
