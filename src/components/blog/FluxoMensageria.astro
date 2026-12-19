@@ -1,0 +1,75 @@
+---
+import '@/styles/sim.css';
+---
+<!-- FILA -->
+<figure class="sim" data-sim="fila" aria-label="Simulação ao vivo de uma fila: pedidos pagos entram na fila e cada worker puxa um por vez, sem que dois recebam o mesmo pedido.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · tempo real</p>
+    <span class="sim-titulo">Fila</span><span class="sim-sub">cada pedido vai para um único worker</span>
+  </div>
+  <svg viewBox="0 0 760 400" aria-hidden="true">
+    <g class="no loja"><rect x="20" y="130" width="120" height="100" rx="18" /><text x="80" y="167" class="tn">Loja</text><text x="80" y="195" class="ts">pedidos pagos</text></g>
+    <path class="pista" d="M142 180 L 238 180" />
+    <rect class="tubo" x="240" y="150" width="290" height="60" rx="30" />
+    <text x="385" y="234" class="ts">fila de notas fiscais</text>
+    <path class="pista" d="M532 180 C 556 180 552 72 574 72" />
+    <path class="pista" d="M532 180 L 574 180" />
+    <path class="pista" d="M532 180 C 556 180 552 288 574 288" />
+    <g class="no w" data-i="0" transform="translate(600,30)"><rect width="140" height="84" rx="16" /><text x="70" y="26" class="tn">worker 1</text><text x="70" y="49" class="st">livre</text><rect class="trilho" x="14" y="62" width="112" height="7" rx="3.5" /><rect class="barra" x="14" y="62" width="0" height="7" rx="3.5" /></g>
+    <g class="no w" data-i="1" transform="translate(600,138)"><rect width="140" height="84" rx="16" /><text x="70" y="26" class="tn">worker 2</text><text x="70" y="49" class="st">livre</text><rect class="trilho" x="14" y="62" width="112" height="7" rx="3.5" /><rect class="barra" x="14" y="62" width="0" height="7" rx="3.5" /></g>
+    <g class="no w" data-i="2" transform="translate(600,246)"><rect width="140" height="84" rx="16" /><text x="70" y="26" class="tn">worker 3</text><text x="70" y="49" class="st">desligado</text><rect class="trilho" x="14" y="62" width="112" height="7" rx="3.5" /><rect class="barra" x="14" y="62" width="0" height="7" rx="3.5" /></g>
+    <g class="bandeja"><rect class="caixa" x="560" y="352" width="180" height="40" rx="14" /><text x="650" y="372" class="ts" opacity=".8">notas geradas</text></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-status" aria-live="polite">Os pedidos pagos chegam e esperam na fila, na ordem de chegada.</p>
+  <div class="sim-cont">
+    <span>Publicados<b data-c="pub">0</b></span><span>Na fila<b data-c="fila">0</b></span><span>Notas geradas<b data-c="notas">0</b></span><span>Notas duplicadas<b>0</b></span>
+  </div>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="pub">Publicar pedido</button>
+    <button type="button" class="sim-btn" data-act="rajada">Enviar 5 de uma vez</button>
+    <button type="button" class="sim-btn" data-act="worker" aria-pressed="false">Adicionar worker 3</button>
+    <button type="button" class="sim-btn" data-act="auto" aria-pressed="true">Pausar pedidos</button>
+  </div>
+</figure>
+
+<!-- PUB/SUB -->
+<figure class="sim" data-sim="pubsub" aria-label="Simulação ao vivo de Pub/Sub: cada evento publicado no tópico é copiado para todos os serviços que assinaram.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · tempo real</p>
+    <span class="sim-titulo">Pub/Sub</span><span class="sim-sub">todos os interessados recebem a mensagem</span>
+  </div>
+  <svg viewBox="0 0 760 420" aria-hidden="true">
+    <g class="no loja"><rect x="20" y="160" width="120" height="80" rx="18" /><text x="80" y="187" class="tn">Loja</text><text x="80" y="213" class="ts">publica o evento</text></g>
+    <path class="pista" d="M142 200 L 248 200" />
+    <g class="no topico"><rect x="250" y="160" width="150" height="80" rx="18" class="tubo" /><text x="325" y="187" class="tn">tópico</text><text x="325" y="213" class="tm">pedido_pago</text></g>
+    <path class="lig" data-i="0" d="M402 200 C 480 200 500 52 588 52" />
+    <path class="lig" data-i="1" d="M402 200 C 480 200 500 157 588 157" />
+    <path class="lig" data-i="2" d="M402 200 C 480 200 500 262 588 262" />
+    <path class="lig" data-i="3" d="M402 200 C 480 200 500 367 588 367" />
+    <g class="no sub" data-i="0" transform="translate(590,15)"><rect width="150" height="74" rx="14" /><text x="75" y="17" class="tn" style="font-size:17px">Nota fiscal</text><text x="75" y="35" class="st">aguardando</text><text x="75" y="50" class="badge">0 recebidos</text><rect class="trilho" x="19" y="60" width="112" height="5" rx="2.5" /><rect class="barra" x="19" y="60" width="0" height="5" rx="2.5" /></g>
+    <g class="no sub" data-i="1" transform="translate(590,120)"><rect width="150" height="74" rx="14" /><text x="75" y="17" class="tn" style="font-size:17px">E-mail</text><text x="75" y="35" class="st">aguardando</text><text x="75" y="50" class="badge">0 recebidos</text><rect class="trilho" x="19" y="60" width="112" height="5" rx="2.5" /><rect class="barra" x="19" y="60" width="0" height="5" rx="2.5" /></g>
+    <g class="no sub" data-i="2" transform="translate(590,225)"><rect width="150" height="74" rx="14" /><text x="75" y="17" class="tn" style="font-size:17px">Estoque</text><text x="75" y="35" class="st">aguardando</text><text x="75" y="50" class="badge">0 recebidos</text><rect class="trilho" x="19" y="60" width="112" height="5" rx="2.5" /><rect class="barra" x="19" y="60" width="0" height="5" rx="2.5" /></g>
+    <g class="no sub" data-i="3" transform="translate(590,330)"><rect width="150" height="74" rx="14" /><text x="75" y="17" class="tn" style="font-size:17px">Auditoria</text><text x="75" y="35" class="st">aguardando</text><text x="75" y="50" class="badge">0 recebidos</text><rect class="trilho" x="19" y="60" width="112" height="5" rx="2.5" /><rect class="barra" x="19" y="60" width="0" height="5" rx="2.5" /></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-status" aria-live="polite">A loja publica eventos no tópico. Quem assinou recebe uma cópia.</p>
+  <div class="sim-cont">
+    <span>Eventos publicados<b data-c="pub">0</b></span><span>Cópias entregues<b data-c="copias">0</b></span>
+  </div>
+  <div class="sim-sub-chips">
+    <p>Clique para assinar ou cancelar a assinatura de cada serviço:</p>
+    <button type="button" class="sim-btn" data-sub="0" aria-pressed="true">Nota fiscal</button><button type="button" class="sim-btn" data-sub="1" aria-pressed="true">E-mail</button><button type="button" class="sim-btn" data-sub="2" aria-pressed="true">Estoque</button><button type="button" class="sim-btn" data-sub="3" aria-pressed="false">Auditoria</button>
+  </div>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="pub">Publicar pedido</button>
+    <button type="button" class="sim-btn" data-act="rajada">Enviar 3 de uma vez</button>
+    <button type="button" class="sim-btn" data-act="auto" aria-pressed="true">Pausar eventos</button>
+  </div>
+</figure>
+
+<script>
+  import { initFila } from '@/scripts/blog/sim-fila';
+  import { initPubSub } from '@/scripts/blog/sim-pubsub';
+  document.addEventListener('astro:page-load', () => { initFila(); initPubSub(); });
+</script>

@@ -1,5 +1,6 @@
 ---
 import { SITE } from '@/data/site';
+import { url } from '@/lib/url';
 ---
 <section id="contato" class="ct">
   <div class="ct-in">
@@ -10,6 +11,7 @@ import { SITE } from '@/data/site';
       <a class="btn btn-hi ct-email" data-magnetic href={`mailto:${SITE.email}`}>{SITE.email} <span aria-hidden="true">↗</span></a>
       <a class="btn ct-ghost" data-magnetic href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ct-ghost" data-magnetic href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ct-ghost" data-magnetic href={url(SITE.curriculo)} download>Baixar currículo (PDF) <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>

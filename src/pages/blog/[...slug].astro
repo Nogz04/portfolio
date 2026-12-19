@@ -2,6 +2,8 @@
 import { url } from '@/lib/url';
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import FluxoIdempotencia from '@/components/blog/FluxoIdempotencia.astro';
+import FluxoMensageria from '@/components/blog/FluxoMensageria.astro';
 import Comentarios from '@/components/blog/Comentarios.tsx';
 import { GISCUS } from '@/data/giscus';
 import { getPosts, tempoDeLeitura } from '@/lib/posts';
@@ -14,6 +16,9 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const minutos = tempoDeLeitura(post.body);
+// Animação de abertura de cada tema, escolhida pelo nome do arquivo do post
+const fluxos: Record<string, any> = { 'idempotency-key': FluxoIdempotencia, 'pubsub-vs-fila': FluxoMensageria };
+const Fluxo = fluxos[post.id];
 const toc = headings.filter(h => h.depth === 2);
 // Só mostra comentários quando o giscus estiver configurado em src/data/giscus.ts
 const comentariosAtivos = Boolean(GISCUS.repoId && GISCUS.categoryId);
@@ -26,10 +31,18 @@ const comentariosAtivos = Boolean(GISCUS.repoId && GISCUS.categoryId);
     <p class="mt-4 text-lg text-muted">{post.data.resumo}</p>
     <div class="mt-4 flex flex-wrap gap-2">{post.data.tags.map(t => <span class="chip">#{t}</span>)}</div>
 
+    {Fluxo && <Fluxo />}
+
     {toc.length > 2 && (
-      <nav class="card mt-8 p-5 text-sm hover:!transform-none">
-        <p class="font-mono text-accent mb-2">Neste post</p>
-        <ul class="space-y-1">{toc.map(h => <li><a class="text-soft hover:text-accent" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      <nav class="toc card mt-8 hover:!transform-none" aria-label="Neste post">
+        <p class="toc-titulo">Neste post</p>
+        <ol class="toc-lista">
+          {toc.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}><span class="toc-ponto" aria-hidden="true"></span><span>{h.text}</span></a>
+            </li>
+          ))}
+        </ol>
       </nav>
     )}
 
@@ -46,3 +59,18 @@ const comentariosAtivos = Boolean(GISCUS.repoId && GISCUS.categoryId);
     )}
   </article>
 </Base>
+
+<style is:global>
+  .toc { padding: 1.4rem 1.5rem .6rem; }
+  .toc-titulo { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); margin-bottom: .6rem; }
+  .toc-lista { list-style: none; margin: 0; padding: 0 0 .8rem; }
+  .toc-lista li { position: relative; }
+  /* linha vertical ligando as bolinhas, como um mini sumário */
+  .toc-lista li::before { content: ""; position: absolute; left: .42rem; top: 0; bottom: 0; width: 2px; background: var(--color-line); }
+  .toc-lista li:first-child::before { top: 50%; }
+  .toc-lista li:last-child::before { bottom: 50%; }
+  .toc-lista a { display: flex; gap: 1rem; align-items: center; padding: .7rem .1rem; line-height: 1.4; color: var(--color-soft); transition: color .2s; }
+  .toc-ponto { position: relative; z-index: 1; flex: none; width: .9rem; height: .9rem; border-radius: 50%; background: var(--color-panel); border: 2px solid var(--color-line); transition: background .25s, border-color .25s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .toc-lista a:hover { color: var(--color-accent); }
+  .toc-lista a:hover .toc-ponto { background: var(--color-hi); border-color: var(--color-ink); transform: scale(1.2); }
+</style>

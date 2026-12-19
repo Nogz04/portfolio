@@ -16,6 +16,16 @@ export const PROJETOS = [
     ],
   },
   {
+    titulo: 'Controle financeiro: API e painel',
+    texto:
+      'API REST em Django REST Framework com filtros por tipo, categoria e busca textual, e um endpoint de resumo (receitas, despesas e saldo) calculado no backend. O painel em React consome a API.',
+    stack: ['Python', 'Django REST Framework', 'React', 'Tailwind'],
+    links: [
+      { label: 'Código do Backend', url: 'https://github.com/Nogz04/backend-projeto-financeiro-djangorest' },
+      { label: 'Código do Frontend', url: 'https://github.com/Nogz04/frontend-projeto-financeiro-djangorest' },
+    ],
+  },
+  {
     titulo: 'Agendamento de consultas com TDD',
     texto:
       'Grade de horários, prevenção de overbooking e CPF único, desenvolvidos com TDD: 22 testes, camadas separadas, mypy, pylint, black e pre-commit.',
@@ -28,5 +38,19 @@ export const PROJETOS = [
       'API REST de produtos com Django REST Framework, organizada em camadas (View → Service → Repository) e DTOs, como exemplo prático de Clean Architecture.',
     stack: ['Python', 'Django REST Framework', 'Clean Architecture'],
     links: [{ label: 'Código', url: 'https://github.com/Nogz04/Django-CleanArch-Produtos' }],
+  },
+  {
+    titulo: 'Detector de fake news com aprendizado contínuo',
+    texto:
+      'Classificador de notícias com processamento de linguagem natural: TF-IDF e Regressão Logística (scikit-learn), servido por uma interface web em Flask. O feedback dos usuários é registrado, revisado e usado para retreinar o modelo.',
+    stack: ['Python', 'scikit-learn', 'Pandas', 'Flask'],
+    links: [{ label: 'Código', url: 'https://github.com/Nogz04/Detector_FakeNews' }],
+  },
+  {
+    titulo: 'Predição em saúde: comparação de modelos',
+    texto:
+      'Estudo em notebook que compara sete classificadores (Regressão Logística, KNN, SVM, Naive Bayes, Árvore de Decisão, Random Forest e Gradient Boosting) em duas bases de dados, com separação treino/teste, validação cruzada estratificada, F1 e matriz de confusão.',
+    stack: ['Python', 'scikit-learn', 'Pandas', 'Jupyter'],
+    links: [{ label: 'Código', url: 'https://github.com/Nogz04/tias' }],
   },
 ];

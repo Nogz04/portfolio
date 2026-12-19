@@ -1,0 +1,61 @@
+---
+import '@/styles/sim.css';
+---
+<figure class="sim" data-sim="idempotencia" data-modo="sem" aria-label="Simulação sem idempotency-key: o app envia um pagamento, a resposta se perde e ele tenta de novo.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · demonstração 1 de 2</p>
+    <span class="sim-titulo">Sem Idempotency-Key</span><span class="sim-sub">o pedido repetido é cobrado de novo</span>
+  </div>
+  <svg viewBox="0 0 760 380" aria-hidden="true">
+    <g class="no app"><rect x="20" y="40" width="150" height="130" rx="18" /><text x="95" y="92" class="tn">App</text><text x="95" y="120" class="ts">cliente</text></g>
+    <g class="no srv"><rect x="590" y="40" width="150" height="130" rx="18" /><text x="665" y="92" class="tn">Servidor</text><text x="665" y="120" class="ts">API de pagamentos</text></g>
+    <text x="380" y="50" class="tm">pedido →</text>
+    <path class="pista" d="M180 75 L 580 75" />
+    <path class="pista" d="M580 135 L 180 135" />
+    <text x="380" y="160" class="tm">← resposta</text>
+    <text x="380" y="105" class="aviso" opacity="0"></text>
+    <g class="painel"><rect class="caixa" x="20" y="196" width="226" height="104" rx="16" /><text x="133" y="220" class="tm">pedido do cliente</text><text x="133" y="258" class="tn" style="font-size:26px">R$ 150</text></g>
+    <g class="painel"><rect class="caixa" x="267" y="196" width="226" height="104" rx="16" /><text x="380" y="220" class="tm">chaves guardadas</text><text x="380" y="258" class="ts">nenhuma chave</text></g>
+    <g class="painel"><rect class="caixa" x="514" y="196" width="226" height="104" rx="16" /><text x="627" y="220" class="tm">cobranças feitas</text><text x="627" y="258" class="num">0</text></g>
+    <g class="rbarra" opacity="0"><rect x="20" y="318" width="720" height="46" rx="14" class="rb" /><text x="380" y="341" class="resultado"></text></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-passo">Passo 0 de 5</p>
+  <p class="sim-status" aria-live="polite"></p>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="reiniciar">Reiniciar</button>
+    <button type="button" class="sim-switch on" role="switch" aria-checked="true" data-act="vel"><i></i>Câmera lenta</button>
+  </div>
+</figure>
+
+<figure class="sim" data-sim="idempotencia" data-modo="com" aria-label="Simulação com idempotency-key: o app envia um pagamento, a resposta se perde e ele tenta de novo.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · demonstração 2 de 2</p>
+    <span class="sim-titulo">Com Idempotency-Key</span><span class="sim-sub">o servidor reconhece o pedido repetido</span>
+  </div>
+  <svg viewBox="0 0 760 380" aria-hidden="true">
+    <g class="no app"><rect x="20" y="40" width="150" height="130" rx="18" /><text x="95" y="92" class="tn">App</text><text x="95" y="120" class="ts">cliente</text></g>
+    <g class="no srv"><rect x="590" y="40" width="150" height="130" rx="18" /><text x="665" y="92" class="tn">Servidor</text><text x="665" y="120" class="ts">API de pagamentos</text></g>
+    <text x="380" y="50" class="tm">pedido →</text>
+    <path class="pista" d="M180 75 L 580 75" />
+    <path class="pista" d="M580 135 L 180 135" />
+    <text x="380" y="160" class="tm">← resposta</text>
+    <text x="380" y="105" class="aviso" opacity="0"></text>
+    <g class="painel"><rect class="caixa" x="20" y="196" width="226" height="104" rx="16" /><text x="133" y="220" class="tm">pedido do cliente</text><text x="133" y="258" class="tn" style="font-size:26px">R$ 150</text></g>
+    <g class="painel"><rect class="caixa" x="267" y="196" width="226" height="104" rx="16" /><text x="380" y="220" class="tm">chaves guardadas</text><g class="chave-guardada" opacity="0"><rect x="287" y="237" width="186" height="42" rx="12" class="caixa" style="stroke-width:2" /><text x="380" y="258" class="chave-txt">abc-123</text></g></g>
+    <g class="painel"><rect class="caixa" x="514" y="196" width="226" height="104" rx="16" /><text x="627" y="220" class="tm">cobranças feitas</text><text x="627" y="258" class="num">0</text></g>
+    <g class="rbarra" opacity="0"><rect x="20" y="318" width="720" height="46" rx="14" class="rb" /><text x="380" y="341" class="resultado"></text></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-passo">Passo 0 de 5</p>
+  <p class="sim-status" aria-live="polite"></p>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="reiniciar">Reiniciar</button>
+    <button type="button" class="sim-switch on" role="switch" aria-checked="true" data-act="vel"><i></i>Câmera lenta</button>
+  </div>
+</figure>
+
+<script>
+  import { initIdempotencia } from '@/scripts/blog/sim-idempotencia';
+  document.addEventListener('astro:page-load', initIdempotencia);
+</script>

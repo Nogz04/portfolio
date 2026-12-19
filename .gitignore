@@ -14,3 +14,6 @@ dist
 Thumbs.db
 *.log
 npm-debug.log*
+
+# vídeo de apresentação (Remotion), fora do repositório
+video/
