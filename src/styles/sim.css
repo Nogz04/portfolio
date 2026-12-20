@@ -77,3 +77,24 @@
 .sim .resultado { font-size: 18px; }
 .sim .num { font-size: 40px; transform-box: fill-box; transform-origin: center; }
 .sim .aviso { font-size: 15px; }
+
+/* JWT (login seguro) */
+.sim .seg rect { stroke-width: 2; }
+.sim .seg-h { fill: color-mix(in srgb, #2f7fd8 22%, transparent); stroke: #2f7fd8; }
+.sim .seg-p { fill: color-mix(in srgb, #e0a100 22%, transparent); stroke: #e0a100; }
+.sim .seg-a { fill: color-mix(in srgb, #7c5cff 22%, transparent); stroke: #7c5cff; }
+.sim .seg-t { font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
+.sim .hash { font-size: 13.5px; }
+
+/* feature flag */
+.sim .dot { fill: color-mix(in srgb, var(--color-ink) 12%, transparent); stroke: var(--color-line); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.sim .dot.on { fill: var(--color-accent); stroke: var(--color-accent); }
+.sim .sw-trilho { fill: color-mix(in srgb, var(--color-ink) 18%, transparent); stroke: none !important; transition: fill .3s; }
+.sim .sw-trilho.on { fill: #1f9d55; }
+.sim .sw-bola { fill: #fff; stroke: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+
+/* N+1: um quadradinho por pedido (cliente carregado) */
+.sim .cel { fill: color-mix(in srgb, var(--color-ink) 8%, transparent); stroke: var(--color-line); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.sim .cel-t { font-family: var(--font-mono); font-size: 12px; font-weight: 800; fill: var(--color-muted); }
+.sim .cel-g.ok .cel { fill: color-mix(in srgb, var(--color-accent) 24%, transparent); stroke: var(--color-accent); }
+.sim .cel-g.ok .cel-t { fill: var(--color-accent); }

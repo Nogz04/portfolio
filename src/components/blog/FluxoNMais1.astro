@@ -1,0 +1,62 @@
+---
+import '@/styles/sim.css';
+const celulas = Array.from({ length: 10 }, (_, i) => ({ x: 31 + (i % 5) * 42, y: i < 5 ? 234 : 262 }));
+---
+<figure class="sim" data-sim="nmais1" data-modo="sem" data-total="4" aria-label="Simulação sem select_related: o código faz uma query para os pedidos e mais uma para cada cliente, chegando a 101 queries.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · demonstração 1 de 2</p>
+    <span class="sim-titulo">Sem select_related</span><span class="sim-sub">1 query dos pedidos + 1 por cliente</span>
+  </div>
+  <svg viewBox="0 0 760 380" aria-hidden="true">
+    <g class="no app"><rect x="20" y="40" width="150" height="130" rx="18" /><text x="95" y="92" class="tn">Django</text><text x="95" y="120" class="ts">tela de pedidos</text></g>
+    <g class="no bd"><rect x="590" y="40" width="150" height="130" rx="18" /><text x="665" y="92" class="tn">Banco</text><text x="665" y="120" class="ts">SQL</text></g>
+    <text x="380" y="50" class="tm">query →</text>
+    <path class="pista" d="M180 75 L 580 75" />
+    <path class="pista" d="M580 135 L 180 135" />
+    <text x="380" y="160" class="tm">← linhas</text>
+    <text x="380" y="105" class="aviso" opacity="0"></text>
+    <g class="painel"><rect class="caixa" x="20" y="196" width="226" height="104" rx="16" /><text x="133" y="217" class="tm ped-rot">cliente de cada pedido</text>{celulas.map((c) => <g class="cel-g"><rect class="cel" x={c.x} y={c.y} width="36" height="22" rx="6" /><text class="cel-t" x={c.x + 18} y={c.y + 11}>?</text></g>)}</g>
+    <g class="painel"><rect class="caixa" x="267" y="196" width="226" height="104" rx="16" /><text x="380" y="220" class="tm">queries no banco</text><text x="380" y="258" class="num qtd">0</text></g>
+    <g class="painel"><rect class="caixa" x="514" y="196" width="226" height="104" rx="16" /><text x="627" y="220" class="tm">tempo (10 ms por query)</text><text x="627" y="258" class="num tempo">0 ms</text></g>
+    <g class="rbarra" opacity="0"><rect x="20" y="318" width="720" height="46" rx="14" class="rb" /><text x="380" y="341" class="resultado"></text></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-passo">Passo 0 de 4</p>
+  <p class="sim-status" aria-live="polite"></p>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="reiniciar">Reiniciar</button>
+    <button type="button" class="sim-switch on" role="switch" aria-checked="true" data-act="vel"><i></i>Câmera lenta</button>
+  </div>
+</figure>
+
+<figure class="sim" data-sim="nmais1" data-modo="com" data-total="3" aria-label="Simulação com select_related: uma única query com JOIN traz os pedidos e os clientes.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · demonstração 2 de 2</p>
+    <span class="sim-titulo">Com select_related</span><span class="sim-sub">uma query só, com JOIN</span>
+  </div>
+  <svg viewBox="0 0 760 380" aria-hidden="true">
+    <g class="no app"><rect x="20" y="40" width="150" height="130" rx="18" /><text x="95" y="92" class="tn">Django</text><text x="95" y="120" class="ts">tela de pedidos</text></g>
+    <g class="no bd"><rect x="590" y="40" width="150" height="130" rx="18" /><text x="665" y="92" class="tn">Banco</text><text x="665" y="120" class="ts">SQL</text></g>
+    <text x="380" y="50" class="tm">query →</text>
+    <path class="pista" d="M180 75 L 580 75" />
+    <path class="pista" d="M580 135 L 180 135" />
+    <text x="380" y="160" class="tm">← linhas</text>
+    <text x="380" y="105" class="aviso" opacity="0"></text>
+    <g class="painel"><rect class="caixa" x="20" y="196" width="226" height="104" rx="16" /><text x="133" y="217" class="tm ped-rot">cliente de cada pedido</text>{celulas.map((c) => <g class="cel-g"><rect class="cel" x={c.x} y={c.y} width="36" height="22" rx="6" /><text class="cel-t" x={c.x + 18} y={c.y + 11}>?</text></g>)}</g>
+    <g class="painel"><rect class="caixa" x="267" y="196" width="226" height="104" rx="16" /><text x="380" y="220" class="tm">queries no banco</text><text x="380" y="258" class="num qtd">0</text></g>
+    <g class="painel"><rect class="caixa" x="514" y="196" width="226" height="104" rx="16" /><text x="627" y="220" class="tm">tempo (ex.: 12 ms)</text><text x="627" y="258" class="num tempo">0 ms</text></g>
+    <g class="rbarra" opacity="0"><rect x="20" y="318" width="720" height="46" rx="14" class="rb" /><text x="380" y="341" class="resultado"></text></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-passo">Passo 0 de 3</p>
+  <p class="sim-status" aria-live="polite"></p>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="reiniciar">Reiniciar</button>
+    <button type="button" class="sim-switch on" role="switch" aria-checked="true" data-act="vel"><i></i>Câmera lenta</button>
+  </div>
+</figure>
+
+<script>
+  import { initNMais1 } from '@/scripts/blog/sim-nmais1';
+  document.addEventListener('astro:page-load', initNMais1);
+</script>

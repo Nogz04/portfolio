@@ -4,6 +4,9 @@ import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import FluxoIdempotencia from '@/components/blog/FluxoIdempotencia.astro';
 import FluxoMensageria from '@/components/blog/FluxoMensageria.astro';
+import FluxoLogin from '@/components/blog/FluxoLogin.astro';
+import FluxoFlag from '@/components/blog/FluxoFlag.astro';
+import FluxoNMais1 from '@/components/blog/FluxoNMais1.astro';
 import Comentarios from '@/components/blog/Comentarios.tsx';
 import { GISCUS } from '@/data/giscus';
 import { getPosts, tempoDeLeitura } from '@/lib/posts';
@@ -17,7 +20,13 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const minutos = tempoDeLeitura(post.body);
 // Animação de abertura de cada tema, escolhida pelo nome do arquivo do post
-const fluxos: Record<string, any> = { 'idempotency-key': FluxoIdempotencia, 'pubsub-vs-fila': FluxoMensageria };
+const fluxos: Record<string, any> = {
+  'idempotency-key': FluxoIdempotencia,
+  'pubsub-vs-fila': FluxoMensageria,
+  'login-seguro-spring': FluxoLogin,
+  'feature-flag': FluxoFlag,
+  'n-mais-1-queries': FluxoNMais1,
+};
 const Fluxo = fluxos[post.id];
 const toc = headings.filter(h => h.depth === 2);
 // Só mostra comentários quando o giscus estiver configurado em src/data/giscus.ts

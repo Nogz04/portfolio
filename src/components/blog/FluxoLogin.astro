@@ -1,0 +1,42 @@
+---
+import '@/styles/sim.css';
+---
+<figure class="sim" data-sim="login" data-total="5" aria-label="Simulação do login no Spring: cadastro com BCrypt, login que gera um JWT e três requisições que o Spring Security libera ou recusa.">
+  <div class="sim-topo">
+    <p class="sim-rotulo"><span class="live"></span>Na prática · passo a passo</p>
+    <span class="sim-titulo">Login seguro no Spring</span><span class="sim-sub">BCrypt guarda, JWT identifica, Spring Security decide</span>
+  </div>
+  <svg viewBox="0 0 760 380" aria-hidden="true">
+    <g class="no cli"><rect x="20" y="40" width="130" height="130" rx="18" /><text x="85" y="92" class="tn">Cliente</text><text x="85" y="120" class="ts">app</text></g>
+    <g class="no por"><rect x="315" y="40" width="130" height="130" rx="18" /><text x="380" y="92" class="tn">Porteiro</text><text x="380" y="120" class="ts">Spring Security</text></g>
+    <g class="no api"><rect x="610" y="40" width="130" height="130" rx="18" /><text x="675" y="92" class="tn">API</text><text x="675" y="120" class="ts">rota protegida</text></g>
+    <path class="pista" d="M155 85 L 310 85" />
+    <path class="pista" d="M310 135 L 155 135" />
+    <path class="pista" d="M450 85 L 605 85" />
+    <path class="pista" d="M605 135 L 450 135" />
+    <text x="380" y="184" class="aviso" opacity="0"></text>
+    <g class="painel"><rect class="caixa" x="20" y="196" width="226" height="104" rx="16" /><text x="133" y="220" class="tm">senha no banco</text><text x="133" y="258" class="chave-txt hash">sem senha ainda</text></g>
+    <g class="painel"><rect class="caixa" x="267" y="196" width="226" height="104" rx="16" /><text x="380" y="220" class="tm">token do cliente</text>
+      <text x="380" y="258" class="ts sem-token">sem token</text>
+      <g class="jwt" opacity="0">
+        <g class="seg"><rect x="277" y="240" width="64" height="36" rx="9" class="seg-h" /><text x="309" y="258" class="seg-t">header</text></g>
+        <g class="seg"><rect x="348" y="240" width="64" height="36" rx="9" class="seg-p" /><text x="380" y="258" class="seg-t">payload</text></g>
+        <g class="seg"><rect x="419" y="240" width="64" height="36" rx="9" class="seg-a" /><text x="451" y="258" class="seg-t">assinatura</text></g>
+      </g>
+    </g>
+    <g class="painel"><rect class="caixa" x="514" y="196" width="226" height="104" rx="16" /><text x="627" y="220" class="tm">última resposta</text><text x="627" y="258" class="num cod">-</text></g>
+    <g class="rbarra" opacity="0"><rect x="20" y="318" width="720" height="46" rx="14" class="rb" /><text x="380" y="341" class="resultado"></text></g>
+    <g class="camada"></g>
+  </svg>
+  <p class="sim-passo">Passo 0 de 5</p>
+  <p class="sim-status" aria-live="polite"></p>
+  <div class="sim-ctl">
+    <button type="button" class="sim-btn pri" data-act="reiniciar">Reiniciar</button>
+    <button type="button" class="sim-switch on" role="switch" aria-checked="true" data-act="vel"><i></i>Câmera lenta</button>
+  </div>
+</figure>
+
+<script>
+  import { initLogin } from '@/scripts/blog/sim-login';
+  document.addEventListener('astro:page-load', initLogin);
+</script>
