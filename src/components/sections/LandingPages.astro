@@ -1,0 +1,68 @@
+---
+import { LANDINGS } from '@/data/landings';
+import { url } from '@/lib/url';
+---
+<section id="landing-pages" class="sec">
+  <div class="sec-head reveal"><span class="sec-n">04</span><span class="label">Freelancer</span></div>
+  <h2 class="display sec-title" data-split>Sites e landing pages que desenvolvi como freelancer</h2>
+  <p class="reveal lp-intro">
+    Páginas para divulgar negócios, empresas e trabalhos autônomos: rápidas, feitas para o celular e com contato direto com o cliente.
+  </p>
+
+  <ul class="lps">
+    {LANDINGS.map((l) => (
+      <li class="lp reveal">
+        <a class="lp-previa" data-previa href={l.url} target="_blank" rel="noopener" aria-label={`Abrir o site de ${l.titulo}`}>
+          <span class="lp-barra" aria-hidden="true"><i></i><i></i><i></i><b>{new URL(l.url).host}</b></span>
+          <span class="lp-tela">
+            <img src={url(l.capa)} width="1440" height="900" alt={`Página inicial do site de ${l.titulo}`} loading="lazy" />
+            <video src={url(l.video)} width="1120" height="700" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="lp-dica" aria-hidden="true">▶ Passe o mouse para ver</span>
+          </span>
+        </a>
+        <div class="lp-info">
+          <p class="eyebrow">{l.tipo}</p>
+          <h3 class="lp-titulo display">{l.titulo}</h3>
+          <p class="lp-texto">{l.texto}</p>
+          <div class="lp-stack">{l.stack.map((s) => <span class="chip">{s}</span>)}</div>
+          <div class="lp-acoes">
+            <a class="btn btn-primary" href={l.url} target="_blank" rel="noopener">Ver o site <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href={url('/#contato')}>Quero uma página</a>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style is:global>
+  .lp-intro { margin-top: 1.2rem; max-width: 42rem; font-size: 1.1rem; color: var(--color-soft); }
+  .lps { list-style: none; display: grid; gap: 4rem; margin-top: 3rem; }
+  .lp { display: grid; gap: 1.8rem; }
+  @media (min-width: 1000px) { .lp { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; align-items: center; } }
+
+  /* Janela de navegador com a capa; o vídeo aparece por cima ao tocar */
+  .lp-previa { display: block; overflow: hidden; border-radius: 1.1rem; border: 1.5px solid var(--color-ink); background: var(--color-panel); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+  .lp-previa:hover, .lp-previa:focus-visible { transform: translateY(-6px); box-shadow: 0 30px 50px -30px rgba(13, 26, 58, .6); }
+  .lp-barra { display: flex; align-items: center; gap: .4rem; padding: .65rem .9rem; border-bottom: 1.5px solid var(--color-ink); }
+  .lp-barra i { width: .6rem; height: .6rem; border-radius: 50%; border: 1.5px solid var(--color-ink); }
+  .lp-barra i:first-child { background: var(--color-hi); }
+  .lp-barra b { margin-left: .6rem; font-family: var(--font-mono); font-size: .75rem; font-weight: 400; color: var(--color-muted); }
+  .lp-tela { position: relative; display: block; aspect-ratio: 16 / 10; }
+  .lp-tela img, .lp-tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lp-tela video { opacity: 0; transition: opacity .3s; }
+  .tocando .lp-tela video { opacity: 1; }
+  .lp-dica { position: absolute; left: .9rem; bottom: .9rem; padding: .45rem .85rem; border-radius: 999px; background: #0d1a3a; color: #fff; font-family: var(--font-mono); font-size: .75rem; transition: opacity .3s; }
+  .tocando .lp-dica { opacity: 0; }
+  @media (hover: none), (pointer: coarse) { .lp-dica { display: none; } }
+
+  .lp-titulo { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: .7rem; }
+  .lp-texto { margin-top: .9rem; color: var(--color-soft); }
+  .lp-stack { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+  .lp-acoes { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+</style>
+
+<script>
+  import { initLandings } from '@/scripts/landings';
+  document.addEventListener('astro:page-load', initLandings);
+</script>

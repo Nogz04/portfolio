@@ -42,7 +42,7 @@ Para domínio próprio: Settings → Pages → Custom domain; em `astro.config.m
 Enquanto os IDs estiverem vazios, nenhuma área de comentários aparece nos posts.
 
 ## Onde editar o conteúdo
-- `src/data/`: nome e links (`site.ts`), experiência, projetos, habilidades e formação.
+- `src/data/`: nome e links (`site.ts`), experiência, projetos, landing pages (`landings.ts`), habilidades e formação.
 - `src/content/blog/`: posts.
 - `src/components/ui/Typing.tsx`: frases animadas do início.
 - `public/foto.jpg` e `public/curriculo-matheus-nogueira.pdf`: foto e currículo.

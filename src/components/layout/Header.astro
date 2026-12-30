@@ -6,6 +6,7 @@ const links = [
   { href: '/#sobre', label: 'Sobre', spy: 'sobre' },
   { href: '/#skills', label: 'Skills', spy: 'skills' },
   { href: '/#projetos', label: 'Projetos', spy: 'projetos' },
+  { href: '/#landing-pages', label: 'Sites', spy: 'landing-pages' },
   { href: '/blog', label: 'Blog' },
 ];
 ---
@@ -53,14 +54,14 @@ const links = [
 <style is:global>
   .hd { position: fixed; top: .9rem; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding-inline: .9rem; pointer-events: none; }
   .hd-pill {
-    pointer-events: auto; display: flex; align-items: center; gap: 1.4rem; width: min(100%, 52rem);
+    pointer-events: auto; display: flex; align-items: center; gap: 1.4rem; width: min(100%, 55rem);
     padding: .4rem .4rem .4rem 1.15rem; border-radius: 999px;
     background: var(--glass); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
     border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
     box-shadow: 0 14px 34px -22px rgba(var(--ink-rgb), .55);
     transition: width .5s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
   }
-  .hd.is-scrolled .hd-pill { width: min(100%, 46rem); }
+  .hd.is-scrolled .hd-pill { width: min(100%, 50rem); }
   .hd-brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
   .hd-logo { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .02em; background: #0d1a3a; color: #ffffff; border: 1.5px solid #0d1a3a; border-radius: .5rem; padding: .05rem .4rem; line-height: 1.25; }
   html[data-theme="dark"] .hd-logo { background: #ffffff; color: #0d1a3a; border-color: #d9deea; }
@@ -73,6 +74,7 @@ const links = [
   .hd-cta { display: none; align-items: center; gap: .35rem; padding: .62rem 1.05rem; border-radius: 999px; background: var(--color-ink); color: var(--color-bg); font-weight: 700; font-size: .88rem; transition: background .25s, color .25s, transform .25s; }
   .hd-cta:hover { background: var(--color-hi); color: #0d1a3a; transform: translateY(-1px); }
   @media (min-width: 768px) { .hd-links, .hd-cta { display: flex; } .hd-nome { display: inline; } .hd-menu { display: none !important; } }
+  @media (min-width: 768px) and (max-width: 860px) { .hd-pill { gap: .8rem; } .hd-links a { padding-inline: .6rem; } }
 
   .tema-btn {
     position: relative; width: 2.4rem; height: 2.4rem; border-radius: 999px; flex: none; display: grid; place-items: center; color: var(--color-ink);
