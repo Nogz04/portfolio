@@ -1,6 +1,7 @@
 ---
 import { PROJETOS } from '@/data/projetos';
 import { SITE } from '@/data/site';
+import { url } from '@/lib/url';
 ---
 <section id="projetos" class="sec">
   <div class="sec-head reveal"><span class="sec-n">03</span><span class="label">Projetos</span></div>
@@ -16,6 +17,9 @@ import { SITE } from '@/data/site';
             {p.destaque && <span class="proj-destaque">{p.destaque}</span>}
           </div>
           <p class="proj-texto">{p.texto}</p>
+          {'capa' in p && p.capa && (
+            <img class="proj-capa" src={url(p.capa.src)} alt={p.capa.alt} width="1440" height="900" loading="lazy" decoding="async" />
+          )}
           {'leitura' in p && p.leitura && (
             <div class="proj-leitura">
               <p>{p.leitura.texto}</p>
@@ -53,6 +57,7 @@ import { SITE } from '@/data/site';
   .proj:hover .proj-titulo { transform: translateX(.8rem); }
   .proj-destaque { font-family: var(--font-mono); font-size: .72rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; background: var(--color-hi); color: #0d1a3a; }
   .proj-texto { margin-top: .9rem; max-width: 46rem; opacity: .82; }
+  .proj-capa { display: block; width: 100%; max-width: 46rem; height: auto; margin-top: 1.4rem; border-radius: 1rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
   .proj-leitura { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 1.5px dashed color-mix(in srgb, var(--color-ink) 28%, transparent); max-width: 46rem; font-size: .92rem; }
   .proj-leitura ul { list-style: none; display: grid; gap: .3rem; margin-top: .5rem; font-family: var(--font-mono); font-size: .82rem; }
   .proj-leitura li { position: relative; padding-left: 1rem; }

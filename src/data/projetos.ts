@@ -5,6 +5,7 @@ export const PROJETOS = [
       'Transcrição da consulta em tempo real e estruturação do prontuário no padrão SOAP com a Gemini API, sempre com revisão e confirmação do médico. API REST com JWT, acesso restrito por clínica, auditoria, exportação em PDF e retentativas com modelo reserva; 27 testes e 87% de cobertura.',
     stack: ['Java', 'Spring Boot', 'MySQL', 'JWT'],
     destaque: 'Aprovado com nota máxima',
+    capa: { src: '/projetos/sistema-clinico.webp', alt: 'Tela de acesso do Sistema Clínico' },
     leitura: {
       texto: 'Para ler o texto do TCC, acesse o TFG Online da UFN e pesquise por:',
       passos: ['Nome: Matheus Nogueira Albuquerque', 'Curso: Ciência da Computação'],
