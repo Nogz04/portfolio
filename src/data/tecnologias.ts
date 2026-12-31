@@ -1,6 +1,6 @@
 import {
   siCloudflarepages, siCss, siDjango, siFlask, siHtml5, siJavascript, siJsonwebtokens, siJupyter, siMysql,
-  siOpenjdk, siPandas, siPytest, siPython, siReact, siScikitlearn, siSpringboot, siTailwindcss,
+  siOpenjdk, siPandas, siPytest, siPython, siReact, siScikitlearn, siSpringboot, siTailwindcss, siTypescript,
 } from 'simple-icons';
 import { ICONES } from '@/data/icones';
 
@@ -27,6 +27,8 @@ export const TECNOLOGIAS: Record<string, Tecnologia> = {
   'Jupyter': marca(siJupyter, '#f37626'),
   'React': marca(siReact, '#149eca'),
   'Tailwind': marca(siTailwindcss, '#06a3c4'),
+  'Tailwind CSS': marca(siTailwindcss, '#06a3c4'),
+  'TypeScript': marca(siTypescript, '#3178c6'),
   'HTML': marca(siHtml5, '#e34f26'),
   'CSS': marca(siCss, '#8a5cd6'),
   'JavaScript': marca(siJavascript, '#d9a800'),
