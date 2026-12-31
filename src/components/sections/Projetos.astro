@@ -17,8 +17,15 @@ import { url } from '@/lib/url';
             {p.destaque && <span class="proj-destaque">{p.destaque}</span>}
           </div>
           <p class="proj-texto">{p.texto}</p>
-          {'capa' in p && p.capa && (
-            <img class="proj-capa" src={url(p.capa.src)} alt={p.capa.alt} width="1440" height="900" loading="lazy" decoding="async" />
+          {'telas' in p && p.telas && (
+            <div class="proj-telas">
+              {p.telas.map((t) => (
+                <figure>
+                  <img src={url(t.src)} alt={`${t.legenda} do projeto ${p.titulo}`} width="1440" height="900" loading="lazy" decoding="async" />
+                  <figcaption>{t.legenda}</figcaption>
+                </figure>
+              ))}
+            </div>
           )}
           {'leitura' in p && p.leitura && (
             <div class="proj-leitura">
@@ -57,7 +64,13 @@ import { url } from '@/lib/url';
   .proj:hover .proj-titulo { transform: translateX(.8rem); }
   .proj-destaque { font-family: var(--font-mono); font-size: .72rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; background: var(--color-hi); color: #0d1a3a; }
   .proj-texto { margin-top: .9rem; max-width: 46rem; opacity: .82; }
-  .proj-capa { display: block; width: 100%; max-width: 46rem; height: auto; margin-top: 1.4rem; border-radius: 1rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  .proj-telas { display: grid; gap: 1.2rem; max-width: 46rem; margin-top: 1.4rem; }
+  .proj-telas img { display: block; width: 100%; height: auto; border-radius: 1rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  .proj-telas figcaption { margin-top: .5rem; font-family: var(--font-mono); font-size: .78rem; opacity: .7; }
+  /* A primeira tela é a principal; as demais ficam menores, com a legenda ao lado */
+  @media (min-width: 640px) {
+    .proj-telas figure:not(:first-child) { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; align-items: end; }
+  }
   .proj-leitura { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 1.5px dashed color-mix(in srgb, var(--color-ink) 28%, transparent); max-width: 46rem; font-size: .92rem; }
   .proj-leitura ul { list-style: none; display: grid; gap: .3rem; margin-top: .5rem; font-family: var(--font-mono); font-size: .82rem; }
   .proj-leitura li { position: relative; padding-left: 1rem; }

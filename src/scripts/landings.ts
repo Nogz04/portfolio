@@ -26,9 +26,22 @@ function prepararPrevia(previa: HTMLElement) {
   }
 }
 
+// Baixa o vídeo quando a prévia está perto de aparecer, para tocar sem engasgos já no início.
+function adiantarVideo(previa: HTMLElement) {
+  const video = previa.querySelector('video');
+  if (!video || !('IntersectionObserver' in window)) return;
+  const observador = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    video.preload = 'auto';
+    observador.disconnect();
+  }, { rootMargin: '600px 0px' });
+  observador.observe(previa);
+}
+
 export function initLandings() {
   document.querySelectorAll<HTMLElement>('[data-previa]:not([data-previa-ok])').forEach((previa) => {
     previa.dataset.previaOk = '1';
+    adiantarVideo(previa);
     prepararPrevia(previa);
   });
 }
