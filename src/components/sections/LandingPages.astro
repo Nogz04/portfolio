@@ -1,4 +1,5 @@
 ---
+import Tecnologia from '@/components/ui/Tecnologia.astro';
 import { LANDINGS } from '@/data/landings';
 import { url } from '@/lib/url';
 ---
@@ -24,7 +25,7 @@ import { url } from '@/lib/url';
           <p class="eyebrow">{l.tipo}</p>
           <h3 class="lp-titulo display">{l.titulo}</h3>
           <p class="lp-texto">{l.texto}</p>
-          <div class="lp-stack">{l.stack.map((s) => <span class="chip">{s}</span>)}</div>
+          <div class="lp-stack">{l.stack.map((s) => <Tecnologia nome={s} />)}</div>
           <div class="lp-acoes">
             <a class="btn btn-primary" href={l.url} target="_blank" rel="noopener">Ver o site <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href={url('/#contato')}>Quero uma página</a>

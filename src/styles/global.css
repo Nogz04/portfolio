@@ -116,6 +116,10 @@ body > main, body > footer { position: relative; z-index: 1; }
 .btn-ghost { border-color: var(--color-ink); color: var(--color-ink); }
 .btn-ghost:hover { background: var(--color-ink); color: var(--color-bg); }
 .chip { font-family: var(--font-mono); font-size: .72rem; padding: .28rem .7rem; border-radius: 999px; border: 1px solid currentColor; opacity: .8; white-space: nowrap; }
+/* Tecnologia com a logo ao lado do nome */
+.chip-tec { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; opacity: 1; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.chip-tec svg { flex: none; width: 1.05rem; height: 1.05rem; fill: var(--c); }
+.chip-tec .chip-traco { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .card {
   background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 1.25rem;
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;

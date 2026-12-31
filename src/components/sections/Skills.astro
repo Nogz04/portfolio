@@ -1,11 +1,12 @@
 ---
+import Tecnologia from '@/components/ui/Tecnologia.astro';
 import { SKILLS_TECLAS } from '@/data/habilidades';
 import { ICONES } from '@/data/icones';
 import '@/styles/teclado.css';
 ---
 <section id="skills" class="sec">
   <div class="sec-head reveal"><span class="sec-n">02</span><span class="label">Skills</span></div>
-  <h2 class="display sec-title" data-split>Minhas ferramentas</h2>
+  <h2 class="display sec-title" data-split>Minhas principais ferramentas</h2>
   <p class="reveal mt-4 text-soft">Aperte uma tecla do seu teclado ou passe o mouse sobre as teclas.</p>
 
   <div class="kb reveal" data-kb>
@@ -31,7 +32,28 @@ import '@/styles/teclado.css';
       </div>
     </div>
   </div>
+
+  <div class="front reveal">
+    <div>
+      <p class="eyebrow">E o frontend?</p>
+      <h3 class="front-titulo display">Meu foco é o backend</h3>
+    </div>
+    <div>
+      <p class="text-soft">
+        Nas landing pages, uso HTML, CSS e JavaScript com apoio de IA. Eu defino o que a página precisa, direciono os ajustes e
+        avalio o resultado: UI e UX, peso das telas e fluidez (FPS) em produção.
+      </p>
+      <div class="front-stack">{['HTML', 'CSS', 'JavaScript'].map((t) => <Tecnologia nome={t} />)}</div>
+    </div>
+  </div>
 </section>
+
+<style is:global>
+  .front { display: grid; gap: 1.2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-line); }
+  @media (min-width: 900px) { .front { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; } }
+  .front-titulo { margin-top: .6rem; font-size: clamp(1.4rem, 2.6vw, 2rem); }
+  .front-stack { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+</style>
 
 <script>
   import { initTeclado } from '@/scripts/teclado';

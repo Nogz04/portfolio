@@ -1,0 +1,10 @@
+---
+import { TECNOLOGIAS } from '@/data/tecnologias';
+
+interface Props {
+  nome: string;
+}
+const { nome } = Astro.props;
+const tec = TECNOLOGIAS[nome];
+---
+<span class="chip chip-tec">{tec && <svg class:list={{ 'chip-traco': tec.traco }} style={`--c:${tec.cor}`} viewBox="0 0 24 24" aria-hidden="true" set:html={tec.svg} />}{nome}</span>
