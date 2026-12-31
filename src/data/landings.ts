@@ -14,7 +14,7 @@ export const LANDINGS: Landing[] = [
     titulo: 'Patrícia Campos Rickes',
     tipo: 'Artesã de bonecos e mascotes',
     texto:
-      'Página de divulgação para uma artesã com 23 anos de profissão: cada tipo de trabalho tem o seu próprio cenário, as fotos abrem em tamanho grande e o pedido de orçamento já chega pronto no WhatsApp dela.',
+      'Portfólio da artesã Patrícia Campos Rickes, que há 23 anos desenvolve bonecos, fantoches, mascotes, fantasias e cenários para festas e eventos, com encomendas para todo o Brasil.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages'],
     url: 'https://patricia-rickes.pages.dev/',
     capa: '/landing/patricia-rickes.webp',
