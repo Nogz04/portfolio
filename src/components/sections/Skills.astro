@@ -34,10 +34,9 @@ import '@/styles/teclado.css';
   </div>
 
   <div class="front reveal">
-    <div>
-      <p class="eyebrow">E o frontend?</p>
-      <h3 class="front-titulo display">Meu foco é o backend</h3>
-    </div>
+    <h3 class="front-titulo display">
+      <strong>Meu foco é Backend</strong>, mas quando preciso, sei desenvolver o <strong>Frontend</strong>
+    </h3>
     <div>
       <p class="text-soft">
         No frontend, trabalho com HTML, CSS e JavaScript, e uso React, TypeScript e Tailwind CSS quando o projeto pede. Priorizo a
@@ -54,7 +53,8 @@ import '@/styles/teclado.css';
 <style is:global>
   .front { display: grid; gap: 1.2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-line); }
   @media (min-width: 900px) { .front { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; } }
-  .front-titulo { margin-top: .6rem; font-size: clamp(1.4rem, 2.6vw, 2rem); }
+  .front-titulo { font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.25; color: var(--color-muted); }
+  .front-titulo strong { font-weight: inherit; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-hi); text-decoration-thickness: .14em; text-underline-offset: .16em; }
   .front-stack { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
 </style>
 
