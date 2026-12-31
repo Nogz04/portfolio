@@ -6,7 +6,7 @@ export const PROJETOS = [
     stack: ['Java', 'Spring Boot', 'MySQL', 'JWT'],
     destaque: 'Aprovado com nota máxima',
     telas: [
-      { src: '/projetos/sistema-clinico-painel.webp', legenda: 'Tela principal, com dados fictícios' },
+      { src: '/projetos/sistema-clinico-painel.webp', legenda: 'Tela principal (dados fictícios)' },
       { src: '/projetos/sistema-clinico.webp', legenda: 'Tela de acesso' },
     ],
     leitura: {

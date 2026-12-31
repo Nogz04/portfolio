@@ -21,8 +21,8 @@ import { url } from '@/lib/url';
             <div class="proj-telas">
               {p.telas.map((t) => (
                 <figure>
+                  <figcaption><i></i><i></i><i></i><b>{t.legenda}</b></figcaption>
                   <img src={url(t.src)} alt={`${t.legenda} do projeto ${p.titulo}`} width="1440" height="900" loading="lazy" decoding="async" />
-                  <figcaption>{t.legenda}</figcaption>
                 </figure>
               ))}
             </div>
@@ -64,13 +64,14 @@ import { url } from '@/lib/url';
   .proj:hover .proj-titulo { transform: translateX(.8rem); }
   .proj-destaque { font-family: var(--font-mono); font-size: .72rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; background: var(--color-hi); color: #0d1a3a; }
   .proj-texto { margin-top: .9rem; max-width: 46rem; opacity: .82; }
-  .proj-telas { display: grid; gap: 1.2rem; max-width: 46rem; margin-top: 1.4rem; }
-  .proj-telas img { display: block; width: 100%; height: auto; border-radius: 1rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
-  .proj-telas figcaption { margin-top: .5rem; font-family: var(--font-mono); font-size: .78rem; opacity: .7; }
-  /* A primeira tela é a principal; as demais ficam menores, com a legenda ao lado */
-  @media (min-width: 640px) {
-    .proj-telas figure:not(:first-child) { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; align-items: end; }
-  }
+  /* Cada tela fica numa janela de navegador, com a legenda na barra */
+  .proj-telas { display: grid; gap: 1.6rem; max-width: 46rem; margin-top: 1.6rem; }
+  .proj-telas figure { overflow: hidden; border-radius: 1.1rem; border: 1.5px solid color-mix(in srgb, var(--color-ink) 45%, transparent); background: var(--color-panel); color: var(--color-ink); }
+  .proj-telas figcaption { display: flex; align-items: center; gap: .4rem; padding: .65rem .9rem; border-bottom: 1.5px solid color-mix(in srgb, var(--color-ink) 45%, transparent); }
+  .proj-telas i { flex: none; width: .6rem; height: .6rem; border-radius: 50%; border: 1.5px solid var(--color-ink); }
+  .proj-telas i:first-child { background: var(--color-hi); }
+  .proj-telas b { margin-left: .6rem; font-size: .9rem; font-weight: 700; }
+  .proj-telas img { display: block; width: 100%; height: auto; }
   .proj-leitura { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 1.5px dashed color-mix(in srgb, var(--color-ink) 28%, transparent); max-width: 46rem; font-size: .92rem; }
   .proj-leitura ul { list-style: none; display: grid; gap: .3rem; margin-top: .5rem; font-family: var(--font-mono); font-size: .82rem; }
   .proj-leitura li { position: relative; padding-left: 1rem; }
